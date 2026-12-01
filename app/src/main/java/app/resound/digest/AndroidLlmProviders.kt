@@ -70,9 +70,10 @@ class AndroidLlmProviders internal constructor(
     init {
         if (!prefs.contains("saved")) migrate(context)
         // 损坏时拒绝覆盖，以免把仍在的密钥变成无法找到的孤儿。
-        val stored = decode(requireNotNull(prefs.getString("saved", null)))
+        val stored = decode(requireNotNull(prefs.getString("saved", null))).filter { it.id != OfficialLlmProvider.ID }
         require(stored.isNotEmpty() && stored.map { it.id }.distinct().size == stored.size) { "服务商配置损坏，请保留数据后恢复备份" }
-        val list = if (officialLlm != null && stored.none { it.id == OfficialLlmProvider.ID }) stored + OfficialLlmProvider.entry else stored
+        // 声声个人版不提供官方整理服务，即使备份里残留该条目也不再加入列表。
+        val list = stored
         _saved = MutableStateFlow(list)
         _activeId = MutableStateFlow(prefs.getString("activeId", null)?.takeIf { id -> list.any { it.id == id } } ?: list.first().id)
     }
@@ -108,9 +109,9 @@ class AndroidLlmProviders internal constructor(
 
     private fun ProviderTemplate.saved(id: String, hasKey: Boolean) = SavedProvider(id, this.id, name, baseUrl, models.first(), hasKey,
         balance?.url.orEmpty(), balance?.path.orEmpty())
-    private fun decode(text: String): List<SavedProvider> = JSONArray(text).let { a -> (0 until a.length()).map { i ->
+    private fun decode(text: String): List<SavedProvider> = JSONArray(text).let { a -> (0 until a.length()).mapNotNull { i ->
         val o = a.getJSONObject(i); val id = o.getString("id")
-        if (id == OfficialLlmProvider.ID) OfficialLlmProvider.entry else
+        if (id == OfficialLlmProvider.ID) null else
             SavedProvider(id, o.nullString("templateId"), o.getString("name"), o.getString("baseUrl"), o.getString("model"), keys.has(id),
             o.optString("balanceUrl"), o.optString("balancePath"))
     } }

@@ -1,6 +1,5 @@
 import com.android.build.gradle.api.ApkVariantOutput
 import java.util.Properties
-import java.net.URI
 
 plugins {
     id("com.android.application")
@@ -20,10 +19,8 @@ android {
 
     defaultConfig {
         applicationId = when {
-            project.hasProperty("localAsrValidation") -> "app.resound.validation"
-            // 官方额度真机联调：独立包名与正式版并装，不动用户数据（只在 debug 配合 -PofficialApi 使用）
-            project.hasProperty("officialE2E") -> "app.resound.e2e"
-            else -> "app.resound"
+            project.hasProperty("localAsrValidation") -> "app.shengsheng.validation"
+            else -> "app.shengsheng"
         }
         buildConfigField("String", "APP_CHANNEL", "\"$appChannel\"")
         buildConfigField("String", "OFFICIAL_API", "\"\"")
@@ -50,9 +47,9 @@ android {
         jniLibs { useLegacyPackaging = true }
     }
 
-    // 正式签名只放在负责人电脑上（~/.config/taosheng/signing.properties），不进仓库；
-    // 其他人编译时找不到就退回调试签名，不影响编译
-    val releaseSigning = File(System.getProperty("user.home"), ".config/taosheng/signing.properties")
+    // 正式签名如需自用，放在 ~/.config/shengsheng/signing.properties，不进仓库；
+    // 找不到就退回调试签名。不读取涛声官方签名配置。
+    val releaseSigning = File(System.getProperty("user.home"), ".config/shengsheng/signing.properties")
         .takeIf { !providers.gradleProperty("skipSigningSecrets").map(String::toBoolean).getOrElse(false) && it.isFile }
         ?.let { file -> Properties().apply { file.inputStream().use { load(it) } } }
     signingConfigs {
@@ -68,15 +65,6 @@ android {
     testBuildType = (project.findProperty("testBuildType") as String?) ?: "debug"
 
     buildTypes {
-        debug {
-            val api = providers.gradleProperty("officialApi").orNull
-            if (api != null) {
-                val uri = URI(api)
-                require(uri.scheme in setOf("http", "https") && uri.host != null && uri.userInfo == null &&
-                    uri.rawQuery == null && uri.rawFragment == null) { "officialApi 需要提供接口根地址" }
-                buildConfigField("String", "OFFICIAL_API", "\"$api\"")
-            }
-        }
         release {
             isMinifyEnabled = false
             signingConfig = signingConfigs.getByName(if (releaseSigning != null) "release" else "debug")

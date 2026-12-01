@@ -790,7 +790,7 @@ internal fun describe(e: Throwable): String = when ((e as? OfficialException)?.e
     OfficialError.RecoveryInvalid -> "恢复码不对"
     OfficialError.RecoveryLimit -> "最近转移太频繁，请过几天再试"
     OfficialError.OrderInvalid -> "订单有问题，请重新下单"
-    OfficialError.UpdateRequired -> "请先更新涛声到最新版"
+    OfficialError.UpdateRequired -> "请先更新声声到最新版"
     OfficialError.ClockSkew -> "手机时间不准，请校准后再试"
     OfficialError.Network, null -> "网络连接失败，请稍后再试"
     else -> "出了点问题，请稍后再试"

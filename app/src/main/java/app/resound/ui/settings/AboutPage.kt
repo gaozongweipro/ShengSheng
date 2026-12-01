@@ -67,7 +67,7 @@ private val HIGHLIGHTS = listOf(
     "☁️" to "每天自动备份到坚果云和本机",
 )
 
-/** 设置 → 关于 → 关于涛声 */
+/** 设置 → 关于 → 关于声声 */
 @Composable
 fun AboutPage(version: String?, bottom: Dp) {
     val c = Rs.colors
@@ -86,7 +86,7 @@ fun AboutPage(version: String?, bottom: Dp) {
                 Image(painterResource(R.drawable.ic_launcher_foreground), null, Modifier.fillMaxSize())
             }
             Spacer(Modifier.height(14.dp))
-            Text("涛声", style = RsType.title, color = c.text)
+            Text("声声", style = RsType.title, color = c.text)
             Spacer(Modifier.height(4.dp))
             Text("替你听，替你记，替你想。", style = RsType.subhead, color = c.textSecondary)
             if (version != null) {
@@ -107,7 +107,7 @@ fun AboutPage(version: String?, bottom: Dp) {
 
         if (devUnlocked && AppGraph.isUpdaterReady && AppGraph.channel.selfUpdateEnabled) PreviewCard()
 
-        AboutCard("涛声是什么") {
+        AboutCard("声声是什么") {
             Text("一部安卓手机就够：全天收音 → 自动转写 → 认出谁在说 → AI 整理成待办、约定和记忆。",
                 style = RsType.body, color = c.text)
             Spacer(Modifier.height(6.dp))
@@ -125,7 +125,7 @@ fun AboutPage(version: String?, bottom: Dp) {
         }
 
         AboutCard("隐私") {
-            Text("不用注册账号；用自己的密钥时，数据直接发给你选的服务商，不经过我们的服务器；使用官方服务时，录音和文字只用来完成这一次处理：官方服务器不保存，也不会被用来训练模型。密钥存在系统安全区；原录音默认保留 3 天后自动删除，可在“语音转写”里改。",
+            Text("不用注册账号。本版本不包含官方付费服务。用自己的密钥或局域网模型时，数据直接发给你选的服务商，不经过涛声官方服务器；本机转写时声音可以不出手机。密钥存在系统安全区；原录音默认保留 3 天后自动删除，可在“语音转写”里改。",
                 style = RsType.body, color = c.text)
         }
 
@@ -144,8 +144,8 @@ fun AboutPage(version: String?, bottom: Dp) {
             Pill("去高级诊断", filled = false) { app.resound.ui.ShellNav.openSettings(SettingsPage.Advanced) }
         }
 
-        AboutCard("源码公开") {
-            Text("涛声源码公开（FSL-1.1-MIT），每个版本发布两年后自动转为 MIT。代码、更新记录和问题反馈都在项目主页。", style = RsType.body, color = c.textSecondary)
+        AboutCard("来源与许可") {
+            Text("声声是基于涛声（TaoSheng，作者 0xCoach）的个人非商业修改版，按 FSL-1.1-MIT 使用，并保留原版权与署名。本版本已去掉官方付费服务，整理、问问和转写请使用本机模型或你自己的密钥。", style = RsType.body, color = c.textSecondary)
             Spacer(Modifier.height(12.dp))
             HomepageLink()
         }
@@ -180,7 +180,7 @@ private fun HomepageLink() {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {
-            Text("项目主页", style = RsType.body, color = c.text)
+            Text("上游项目：涛声 TaoSheng", style = RsType.body, color = c.text)
             Text(HOMEPAGE_URL.removePrefix("https://"), style = RsType.subhead, color = c.accent)
         }
         Text("›", style = RsType.headline.copy(fontWeight = FontWeight.Normal), color = c.textTertiary, textAlign = TextAlign.End)
@@ -253,7 +253,7 @@ fun CrashNotice(topGap: Dp = 0.dp) {
     if (at == null) return
     Spacer(Modifier.height(topGap))
     RsCard(padding = PaddingValues(horizontal = 18.dp, vertical = 14.dp)) {
-        Text("涛声上次意外退出了", style = RsType.body, color = c.text)
+        Text("声声上次意外退出了", style = RsType.body, color = c.text)
         Spacer(Modifier.height(2.dp))
         Text("导出问题记录发给开发，方便查原因。", style = RsType.caption, color = c.textSecondary)
         Spacer(Modifier.height(10.dp))

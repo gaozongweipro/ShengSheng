@@ -1,3 +1,6 @@
+> **This tree is a personal fork named 声声 (ShengSheng), not official TaoSheng.**  
+> It is derived from TaoSheng by 0xCoach under FSL-1.1-MIT for personal, non-commercial use. Official paid service has been removed. The applicationId is `app.shengsheng`. See [FORK.md](FORK.md). Upstream: [0xCoach/TaoSheng](https://github.com/0xCoach/TaoSheng).
+
 <div align="center">
 
 <img src="docs/media/cover.jpg" alt="TaoSheng" width="720">

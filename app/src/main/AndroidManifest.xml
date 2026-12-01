@@ -141,7 +141,7 @@
             android:showWhenLocked="true"
             android:turnScreenOn="true"
             android:launchMode="singleTask"
-            android:taskAffinity="app.resound.alarm"
+            android:taskAffinity="${applicationId}.alarm"
             android:excludeFromRecents="true" />
         <!-- 快速加待办：浮在当前界面上的语音面板（通知栏、桌面长按菜单打开） -->
         <activity

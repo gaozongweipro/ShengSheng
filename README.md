@@ -1,8 +1,13 @@
+> **这是个人修改版「声声」（ShengSheng），不是官方涛声。**  
+> 基于涛声 TaoSheng（作者 0xCoach，FSL-1.1-MIT）修改，供个人非商业使用。已去掉官方付费服务，包名为 `app.shengsheng`。说明见 [FORK.md](FORK.md)。上游项目：[0xCoach/TaoSheng](https://github.com/0xCoach/TaoSheng)。
+
 <div align="center">
 
-<img src="docs/media/cover.jpg" alt="涛声 TaoSheng" width="720">
 
-# 涛声 TaoSheng
+
+# 声声 ShengSheng
+
+派生自涛声 TaoSheng。下方介绍大多沿用上游说明，安装包请自行编译本修改版，不要安装官方涛声 APK。
 
 **替你听，替你记，替你想。**
 
@@ -17,7 +22,7 @@
 ![On-device](https://img.shields.io/badge/声纹%20%2F%20人声检测-本机运行-F07B2E)
 [![Stars](https://img.shields.io/github/stars/0xCoach/TaoSheng?style=social)](https://github.com/0xCoach/TaoSheng/stargazers)
 
-[![下载 APK](https://img.shields.io/badge/下载安装包-v0.7.1-F07B2E?style=for-the-badge&logo=android&logoColor=white)](https://github.com/0xCoach/TaoSheng/releases/download/v0.7.1/TaoSheng-v0.7.1-arm64.apk)
+本修改版请自行编译安装，不要下载上方上游仓库里的官方安装包。
 
 简体中文 | [English](README_EN.md)
 

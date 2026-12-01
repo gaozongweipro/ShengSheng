@@ -149,13 +149,13 @@ private fun openWeChat(context: Context) {
     }
 }
 
-/** 存进相册“图片/涛声”，按文件头判断格式；失败返回 false */
+/** 存进相册“图片/声声”，按文件头判断格式；失败返回 false */
 internal fun saveToGallery(context: Context, data: ByteArray, name: String): Boolean {
     val (mime, ext) = imageType(data) ?: return false
     val values = ContentValues().apply {
         put(MediaStore.Images.Media.DISPLAY_NAME, "${name.ifBlank { "二维码" }}-${System.currentTimeMillis()}.$ext")
         put(MediaStore.Images.Media.MIME_TYPE, mime)
-        put(MediaStore.Images.Media.RELATIVE_PATH, "Pictures/涛声")
+        put(MediaStore.Images.Media.RELATIVE_PATH, "Pictures/声声")
         put(MediaStore.Images.Media.IS_PENDING, 1)
     }
     val resolver = context.contentResolver

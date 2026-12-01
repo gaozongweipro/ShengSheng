@@ -65,3 +65,10 @@ Third-party models and libraries keep their own licenses; see [`docs/third-party
 “涛声”“TaoSheng”名称与图标不随本许可授权使用。
 
 The names “涛声” and “TaoSheng” and the app icon are not licensed under these terms.
+
+## 本修改版 · This fork
+
+本工作副本是个人非商业修改版「声声」（ShengSheng），派生自涛声 TaoSheng（Copyright 2026 0xCoach），按 FSL-1.1-MIT 修改与使用，并保留上文全部版权与署名。本修改版已去掉官方付费服务，且不以「涛声」「TaoSheng」或官方图标作为产品标识。详见 [FORK.md](FORK.md)。
+
+This working tree is a personal, non-commercial fork named 声声 (ShengSheng), derived from TaoSheng (Copyright 2026 0xCoach) under FSL-1.1-MIT. Official paid service has been removed. The names “涛声” and “TaoSheng” and the official app icon are not used as this fork’s product branding. See [FORK.md](FORK.md).
+

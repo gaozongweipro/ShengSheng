@@ -53,7 +53,7 @@ internal fun OfficialError.toLlmException(): LlmException {
         OfficialError.DailyLimit -> "已达到官方整理服务每日用量上限"
         OfficialError.WalletMoved -> "官方整理服务钱包已转移到其他设备"
         OfficialError.ProcessorsChanged -> "请确认官方整理服务的处理方名单"
-        OfficialError.UpdateRequired -> "请更新涛声后再使用官方服务"
+        OfficialError.UpdateRequired -> "请更新声声后再使用官方服务"
         OfficialError.WalletFrozen -> "官方整理服务钱包暂时暂停使用，请稍后再试"
         OfficialError.FeatureDisabled -> "官方整理服务当前未开放这项服务"
         OfficialError.Concurrency, OfficialError.ServiceBusy -> "官方整理服务服务繁忙，请稍后再试"

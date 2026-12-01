@@ -139,7 +139,7 @@ class DownloadsBackup123Test {
         val repo = repository()
         assertTrue(repo.local.value.downloads); assertTrue(repo.local.value.auto)
         assertEquals("Download（下载）/TaoSheng", repo.local.value.folder)
-        assertTrue(store.rootPath.matches(Regex("Download/TaoSheng/\\d{8}-\\d{4}-[a-f0-9]{4}/")))
+        assertTrue(store.rootPath.matches(Regex("Download/ShengSheng/\\d{8}-\\d{4}-[a-f0-9]{4}/")))
         val prefs = context.getSharedPreferences("backup", 0)
         assertTrue(prefs.getBoolean(AndroidBackupRepository.DEFAULT_NOTICE, false))
         // 用户自己关掉后，下次打开不会再被打开

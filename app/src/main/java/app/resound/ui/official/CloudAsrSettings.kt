@@ -174,7 +174,7 @@ private fun fallbackText(reason: OfficialAsrFallbackReason): String? = when (rea
     OfficialAsrFallbackReason.Network -> "网络不通，最近的录音改用本机转写。"
     OfficialAsrFallbackReason.ConsentRequired -> "需要先确认处理方名单，期间用本机转写。"
     OfficialAsrFallbackReason.WalletMoved -> "额度已经转到另一台手机，这台手机改用本机转写。"
-    OfficialAsrFallbackReason.UpdateRequired -> "需要更新涛声后才能继续用官方转写，期间用本机转写。"
+    OfficialAsrFallbackReason.UpdateRequired -> "需要更新声声后才能继续用官方转写，期间用本机转写。"
     OfficialAsrFallbackReason.AudioUnavailable -> "有一段录音读不出来，已改用本机转写。"
 }
 

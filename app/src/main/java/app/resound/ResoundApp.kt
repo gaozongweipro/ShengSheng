@@ -158,8 +158,7 @@ class ResoundApp : Application() {
         AppGraph.quietSchedule = quietSchedule
         AppGraph.voiceInput = AndroidVoiceInputCapture(this, database, scope)
         val settings = AndroidTranscribeSettings(this)
-        val cloudAsrEnabled = checkNotNull(AppGraph.officialSettings).cloudAsrEnabled
-        settings.cloudAsrEnabled = { cloudAsrEnabled.value }
+        settings.cloudAsrEnabled = { false }
         val queuedOfficialAsr = speechDao.observeQueuedSource(TranscribeSource.OfficialCloud.name)
             .stateIn(scope, SharingStarted.Eagerly, false)
         settings.hasQueuedOfficialAsr = { queuedOfficialAsr.value }
@@ -238,7 +237,7 @@ class ResoundApp : Application() {
             } == true
         }
         val sourceNetwork: (TranscribeSource) -> Boolean = { it.canRunOffline || uploadNetwork() }
-        val asrProvider = ConfiguredAsrProvider(this, settings, checkNotNull(AppGraph.officialCloudAsr), uploadNetwork, hotwords::merged)
+        val asrProvider = ConfiguredAsrProvider(this, settings, AppGraph.officialCloudAsr, uploadNetwork, hotwords::merged)
         val fallbackEnabled = settings.doubaoFallback
         transcribeRunner = TranscribeRunner(speechDao, asrProvider,
             settings::credential, transcripts::updateState,
@@ -272,8 +271,7 @@ class ResoundApp : Application() {
         }
         settings.onChanged = { scheduler.settingsChanged(scope) }
         scope.launch {
-            combine(cloudAsrEnabled, queuedOfficialAsr) { enabled, queued -> enabled || queued }
-                .distinctUntilChanged().drop(1).collect { scheduler.settingsChanged(scope) }
+            queuedOfficialAsr.distinctUntilChanged().drop(1).collect { scheduler.settingsChanged(scope) }
         }
         val serviceHeaders = app.resound.digest.ServiceHeaders(this)
         val jsonStreamSupport = app.resound.digest.AndroidJsonStreamSupport(this)
